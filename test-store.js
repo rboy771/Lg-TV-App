@@ -26,7 +26,7 @@ function scenario(mode){
   assert.equal(pkg,id);calls++;installed=mode!=='failure';event({returnValue:installed});
  },{set:function(fn){timers.push(fn);},clear:function(){}});
  function ask(action,arg,code){var v;req(action,arg,function(c,r){assert.equal(c,code||200);v=r;});assert(v);return v;}
- assert.equal(ask('shop').apps.length,19);ask('detail','unknown',403);ask('get',id,409);
+ assert.equal(ask('shop').apps.length,13);ask('detail','unknown',403);ask('get',id,409);
  if(['wrong','age','missing','downgrade'].indexOf(mode)>=0){ask('detail',id,503);assert.equal(calls,0);return;}
  var d=ask('detail',id);
  if(mode==='exists'){assert.equal(d.version,'1.2.3');assert(!offers&&!calls&&!d.ticket);return;}

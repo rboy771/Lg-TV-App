@@ -37,6 +37,13 @@ jobs:
           node startup-test.js
           node test-speed.js
           node test-wallpaper.js
+          node smart-arrows-test.js
+          node test-standby.js
+          node test-store.js
+          node test-app-updates.js
+          node boot-app-test.js
+          node grid-wifi-test.js
+          (cd resume23 && node service-test.js && node session-test.js && node test.js && node ui-test.js)
           (cd netready && go test ./...)
           (cd savedbridge && go test ./...)
           (cd family && go test ./...)
@@ -51,7 +58,9 @@ jobs:
           (cd savedbridge && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../dist/roomremote .)
           (cd family && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../dist/familyd .)
           (cd netready && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../dist/netready .)
-          (cd perf22/unified && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../../dist/receiver .)
+          if [ -d keyboard/go-atv ]; then
+            (cd perf22/unified && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../../dist/receiver .)
+          fi
           (cd perf22 && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../dist/wake-discovery wake.go)
           tar -czf dist/permanent.tar.gz -C permanent .
           (cd dist && sha256sum * > SHA256SUMS.txt)
