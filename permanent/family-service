@@ -1,0 +1,21 @@
+#!/bin/sh
+umask 077
+cd /var/lib/roomremote || exit 1
+exec 8>family.lock
+flock -n 8 || exit 0
+app=/media/developer/apps/usr/palm/applications/com.roomremote.alpine
+# Verify existing UI authorization without making the manager wait for Node.
+# Never put the key in a command argument, a trace, or a temporary file.
+ready() {
+  [ -s family/access ] && [ -f "$app/access.js" ] && [ ! -L "$app/access.js" ] || return 1
+  [ "$(stat -c '%u:%g:%h' "$app/access.js")" = '0:505:1' ] || return 1
+  chmod 640 "$app/access.js" || return 1
+  { printf 'window.alpineKey="'; cat family/access; printf '";'; } | cmp -s - "$app/access.js"
+}
+while [ ! -e STOP ] && [ ! -e family/STOP ]; do
+  if [ -s "$app/family.js" ]; then
+    if ready || node provision.js 8>&-; then ./familyd 8>&-; fi
+  fi
+  [ ! -e STOP ] && [ ! -e family/STOP ] || break
+  sleep 15
+done

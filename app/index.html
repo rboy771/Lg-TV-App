@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=1920,initial-scale=1"><title>Alpine</title><script src="early.js"></script>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#071128;font-family:"LG Smart UI","Helvetica Neue",Arial,sans-serif;color:white;user-select:none;-webkit-user-select:none}
+#view{position:absolute;width:1920px;height:1080px;transform-origin:0 0;-webkit-transform-origin:0 0}
+#wall,#wash{position:absolute;top:0;left:0;width:100%;height:100%}
+#wall{background:center center/cover no-repeat}
+#wash{background:linear-gradient(180deg,rgba(2,11,31,.32) 0%,transparent 29%,rgba(6,13,36,.13) 40%,rgba(8,15,35,.78) 100%),linear-gradient(90deg,rgba(0,15,43,.28),transparent 65%)}
+#info{position:absolute;left:106px;top:73px;font-size:33px;font-weight:500;text-shadow:0 2px 12px #123}
+#time{font-size:96px;line-height:115px;letter-spacing:-4px;font-weight:300}
+#date{font-size:31px;padding-left:4px}
+#storeButton,#updates{position:absolute;right:420px;top:86px;color:white;font-size:28px;line-height:64px;padding:0 29px;background:rgba(7,24,51,.44);box-shadow:inset 0 1px 2px rgba(255,255,255,.35);border-radius:40px}
+#storeButton{right:735px}#storeButton.current,#updates.current{background:#fff;color:#102547;box-shadow:0 10px 34px rgba(0,0,0,.28)}
+#top{position:absolute;right:106px;top:86px;font-size:29px;background:rgba(7,24,51,.38);line-height:64px;padding:0 28px;box-shadow:inset 0 1px 2px rgba(255,255,255,.34);border-radius:40px}
+#top svg{vertical-align:middle;width:33px;height:33px;margin:-6px 12px 0 0}
+#title{position:absolute;top:338px;left:104px;height:72px;line-height:72px;font-size:43px;font-weight:600;text-shadow:0 2px 14px #041023;letter-spacing:-1px}
+#grid{position:absolute;top:433px;left:104px;width:1712px}
+.tile{display:block;position:absolute;width:257px;height:151px;cursor:pointer;border-radius:28px;text-align:center;box-shadow:0 5px 12px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.26)}
+.tile img{height:130px;width:130px;margin-top:10px;pointer-events:none}
+.tile:after{content:"";position:absolute;top:0;right:0;left:0;bottom:0;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.09),transparent 56%);}
+#halo{position:absolute;top:-7px;left:-7px;width:271px;height:165px;border:5px solid white;border-radius:35px;pointer-events:none;box-shadow:0 0 0 2px rgba(28,41,73,.42),0 4px 12px rgba(5,11,29,.35);will-change:transform;z-index:2;-webkit-transition:none;transition:none}
+#title{-webkit-transform:translateZ(0);transform:translateZ(0);width:510px;white-space:nowrap;overflow:hidden}
+#tileNames{position:absolute;top:0;left:0;width:100%;will-change:transform;transition:none;-webkit-transition:none}
+#tileNames>div{height:72px;overflow:hidden;text-overflow:ellipsis}
+.glass{background:linear-gradient(125deg,rgba(160,201,255,.26),rgba(143,176,226,.12)),rgba(5,16,36,.44);box-shadow:inset 0 0 0 1px rgba(234,247,255,.28),0 5px 20px rgba(0,0,0,.16);font-size:26px;font-weight:500}
+.glass svg{display:block;margin:28px auto 12px;width:55px;height:55px}
+.glass.sel{background:linear-gradient(140deg,#fff,#cddff9);color:#122349}
+#tray{position:absolute;top:806px;left:81px;width:1758px;height:194px;background:rgba(225,239,255,.13);border-radius:44px;box-shadow:inset 0 1px 2px rgba(255,255,255,.31)}
+#note{position:absolute;bottom:16px;left:0;width:100%;font-size:26px;text-align:center;color:white}
+</style><link rel="stylesheet" href="family.css"><link rel="stylesheet" href="catalogue.css"><link rel="stylesheet" href="transition.css"><link rel="stylesheet" href="shop.css"><link rel="stylesheet" href="find.css"></head>
+<body><div id="view"><div id="wall"></div><div id="wash"></div><div id="info"><div id="time"></div><div id="date"></div></div><div id="navShelf"><div role="button" id="find"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="3" fill="none"><circle cx="13" cy="13" r="10"/><path d="M20 20L30 30"/></svg>Search</div><div role="button" id="recent">Continue Watching</div><div role="button" id="storeButton">App Store</div><div role="button" id="updates">App Updates</div></div><div id="top"></div><div id="title"></div><div id="tray"></div><div id="grid"></div><div id="note"></div></div>
+<script src="art.js"></script><script src="transition.js"></script><script src="alpine.js"></script><script src="access.js"></script><script src="family.js"></script><script src="startup.js"></script><script src="volume.js"></script><script src="keys.js"></script><script src="deferred.js"></script><script src="kb.js"></script></body></html>

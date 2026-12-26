@@ -1,0 +1,13 @@
+diff --git a/opack/opack.go b/opack/opack.go
+index 7a844ed..3f794ef 100644
+--- a/opack/opack.go
++++ b/opack/opack.go
+@@ -177,7 +177,7 @@ func (e *encoder) encodeSized(short, longBase byte, b []byte) {
+ 	case n <= math.MaxUint16:
+ 		e.buf = append(e.buf, longBase+2)
+ 		e.buf = binary.LittleEndian.AppendUint16(e.buf, uint16(n))
+-	case n <= math.MaxUint32:
++	case uint64(n) <= math.MaxUint32:
+ 		e.buf = append(e.buf, longBase+3)
+ 		e.buf = binary.LittleEndian.AppendUint32(e.buf, uint32(n))
+ 	default:

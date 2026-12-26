@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search Alpine</title>
+<style>*{box-sizing:border-box}body{color:#fff;background:radial-gradient(ellipse at top left,#215585,#121c39 53%,#070e1b);min-height:100vh;margin:0;font:17px/1.5 -apple-system,sans-serif}main{max-width:530px;margin:auto;padding:14vh 24px 40px}small{letter-spacing:.21em;color:#b0d6ff}h1{font-size:42px;line-height:1.1;letter-spacing:-1.5px}p{color:#cddbf1}input,button{border:0;width:100%;border-radius:18px;font:inherit;padding:17px;margin:7px 0}input{background:#ffffff17;color:white;box-shadow:inset 0 0 0 1px #ffffff55}input::placeholder{color:#ccdcf3}button{background:white;color:#113254;font-weight:bold}</style>
+<main><small>ALPINE &nbsp; / &nbsp; LIVING ROOM</small><h1>Search your TV</h1><form autocomplete="off"><input aria-label="App or live channel" type="search" placeholder="App or live channel" maxlength="64" required><button>Show results on TV</button></form><p role="status">This search goes to your TV over local Wi-Fi. The link is unencrypted. Keep passwords private.</p></main>
+<script>
+var token=location.hash.slice(1),f=document.querySelector('form'),q=document.querySelector('input'),p=document.querySelector('p'),b=document.querySelector('button');
+history.replaceState(null,'','/');
+function end(text){q.value='';f.hidden=true;p.textContent=text;token='';}
+if(!/^[a-f0-9]{48}$/.test(token))end('Scan a new code on your TV.');
+f.onsubmit=function(e){
+ e.preventDefault();if(!q.value.trim()||!token||b.disabled)return;
+ b.disabled=true;
+ var r=new XMLHttpRequest();r.open('POST','/search');r.timeout=8000;
+ r.setRequestHeader('Content-Type','text/plain');r.setRequestHeader('X-Upload',token);
+ r.onload=r.onerror=r.ontimeout=function(){end(r.status===204?'Sent. Choose a result on your TV.':'Open a new code in Alpine and try again.');};
+ r.send(q.value.trim());
+};
+</script></html>

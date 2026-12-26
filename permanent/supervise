@@ -1,0 +1,48 @@
+#!/bin/sh
+umask 077
+cd /var/lib/roomremote || exit 1
+exec 9>supervisor.lock
+flock -n 9 || exit 0
+[ ! -e STOP ] || exit 0
+backend=
+start_backend() {
+    if [ -S remote.sock ]; then rm -f remote.sock; fi
+    if [ -x /bin/nice ] && [ ! -e normal-priority ]; then
+      /bin/nice -n -2 node "$PWD/remote.js" 9>&- &
+    else
+      node "$PWD/remote.js" 9>&- &
+    fi
+    backend=$!
+}
+start_backend
+if [ ! -e no-privacy ]; then sh ./privacy on 9>&- & fi
+if [ ! -e no-preload ]; then (sleep 62; [ ! -e STOP ] && [ ! -e no-preload ] && node preload.js boot) 9>&- & fi
+if [ -e use-launcher ]; then
+  (sleep 1; [ ! -e STOP ] && [ -e use-launcher ] && { node launch.js boot; sleep 74; [ ! -e STOP ] && [ -e use-launcher ] && node settings.js alpine; }) 9>&- &
+fi
+# Start both processes together. The receiver waits for the private
+# socket and a LAN address before opening its paired listener.
+quick=0
+while [ ! -e STOP ]; do
+  if ! kill -0 "$backend" 2>/dev/null; then
+    sleep 2 9>&-
+    [ ! -e STOP ] || break
+    start_backend
+  fi
+  read started idle </proc/uptime
+  if [ -x /bin/nice ] && [ ! -e normal-priority ]; then
+    /bin/nice -n -2 ./roomremote -serve 9>&-
+  else
+    ./roomremote -serve 9>&-
+  fi
+  [ ! -e STOP ] || break
+  read ended idle </proc/uptime
+  if [ "$((${ended%%.*}-${started%%.*}))" -ge 10 ]; then quick=0; fi
+  if [ "$quick" -lt 4 ]; then
+    quick=$((quick+1))
+    usleep 200000 9>&- || sleep 1 9>&-
+  else
+    sleep 4 9>&-
+  fi
+done
+if kill -0 "$backend" 2>/dev/null; then kill -TERM "$backend"; fi

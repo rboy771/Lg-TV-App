@@ -1,0 +1,1 @@
+{"id":"com.roomremote.channel","version":"1.1.0","vendor":"Room Remote","title":"Homebrew · Alpine","icon":"assets/icon80.png","largeIcon":"assets/icon130.png","type":"web","main":"index.html","resolution":"1920x1080","visible":false,"noSplashOnLaunch":true,"spinnerOnLaunch":false,"defaultWindowType":"overlay","transparent":true,"disableBackHistoryAPI":true}

@@ -1,0 +1,17 @@
+name: Privacy & Open-Source Guard
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  privacy-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run privacy and personal-data audit
+        run: python3 scripts/privacy_audit.py

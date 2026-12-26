@@ -1,0 +1,36 @@
+#library{position:absolute;z-index:90;top:0;left:0;width:1920px;height:1080px;padding:86px 108px;background:linear-gradient(110deg,rgba(8,20,44,.96),rgba(17,35,65,.82));color:white;display:none}
+#library.visible{display:block}
+#library h1{font-size:66px;letter-spacing:-2px;margin:10px 0 40px}
+#library small{display:block;color:#c8d7ec;font-size:27px}
+#shelf{height:660px;margin:0 -10px}
+.entry{cursor:pointer;display:inline-block;vertical-align:top;position:relative;width:552px;height:140px;margin:10px;border-radius:25px;color:white;padding:31px 12px 15px 108px;font-size:29px;background:rgba(183,207,251,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.15)}
+.entry b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:40px}
+.entry span{font-size:23px;opacity:.8;line-height:38px}
+.entry i{position:absolute;top:35px;left:22px;width:68px;height:68px;line-height:68px;text-align:center;font-style:normal;border-radius:20px;background:#478cae;color:white;font-size:32px}
+.entry.hot,.lib-btn.hot{background:#f6faff;color:#14233e;box-shadow:0 7px 16px rgba(0,0,0,.23)}
+.lib-btn{position:absolute;top:118px;right:115px;border-radius:54px;font-size:29px;padding:19px 32px;background:rgba(191,212,248,.2);cursor:pointer}
+#shelfFoot{font-size:26px;line-height:45px;color:#d6e2f5;position:absolute;bottom:65px;left:110px;width:1690px}
+#shelfPage{float:right}
+#library .pending{color:#abf8da}
+#volumeBox{position:absolute;z-index:180;top:54px;left:705px;width:510px;height:90px;background:rgba(12,23,42,.94);border-radius:50px;box-shadow:inset 0 1px 2px rgba(255,255,255,.34),0 7px 27px rgba(2,9,25,.25);opacity:0;pointer-events:none;transform:translate3d(0,-12px,0);transition:opacity .14s,transform .14s}
+#volumeBox.on{opacity:1;transform:translate3d(0,0,0)}
+#volumeBox svg{position:absolute;top:22px;left:32px}
+#volumeBox div{position:absolute;top:38px;left:102px;width:300px;height:14px;border-radius:12px;background:#59667c}
+#volumeBox i{display:block;height:14px;border-radius:12px;background:white}
+#volumeBox b{position:absolute;top:0;right:18px;width:80px;text-align:center;font-size:28px;font-weight:500;line-height:90px}
+.entry img{position:absolute;width:76px;height:76px;top:32px;left:19px;border-radius:18px;object-fit:contain;background:rgba(30,48,85,.14)}
+.entry{padding-left:114px}
+#brewDetail{display:none;position:absolute;left:0;top:0;width:100%;height:100%;padding:96px 113px;background:linear-gradient(115deg,#192f53,#0c182e 75%)}
+#brewDetail.visible{display:block}
+#brewIcon{position:absolute;top:292px;left:172px;width:350px;height:350px;object-fit:contain;background:rgba(159,198,251,.11);border-radius:72px;box-shadow:0 14px 38px rgba(0,0,0,.26)}
+#brewCopy{position:absolute;top:229px;left:640px;width:1110px}
+#brewType{color:#a9c6f4;font-size:30px;white-space:pre}
+#brewTitle{font-size:63px;letter-spacing:-1.5px;margin:20px 0 27px;line-height:1.08}
+#brewDescription{font-size:34px;line-height:45px;max-height:180px;overflow:hidden;color:#e5eeff}
+#brewMessage{margin:38px 0 18px;font-size:29px;line-height:39px;color:#b5cff2}
+#brewActions{margin-top:40px}
+#brewActions div{display:inline-block;border-radius:46px;font-size:33px;padding:21px 45px;background:rgba(195,220,255,.18);margin-right:24px;cursor:pointer}
+#brewActions div.picked{color:#13213e;background:#f7faff}
+#brewProgress{height:12px;width:850px;background:#415575;border-radius:8px}
+#brewFill{display:block;height:100%;border-radius:inherit;background:#8bddfc}
+#brewGuide{position:absolute;bottom:80px;left:112px}

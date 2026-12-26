@@ -1,0 +1,1 @@
+{"id":"com.roomremote.alpine","title":"Alpine","version":"2.5.0","vendor":"Room Remote","type":"web","main":"index.html","icon":"icon80.png","largeIcon":"icon130.png","iconColor":"#2746b9","bgColor":"#0c172f","spinnerOnLaunch":false,"resolution":"1920x1080","disableBackHistoryAPI":true,"noSplashOnLaunch":true,"splashBackground":"alpine.png"}

@@ -1,0 +1,32 @@
+#!/bin/sh
+# One launch only. No package files or user settings are written.
+set -eu
+case "${1-}" in
+ netflix) name=Netflix_Splash.png;;
+ amazon) name=amazon_splash.png;;
+ bbc.news.3.0) name=default_splash.png;;
+ *) exit 1;;
+esac
+base=/var/lib/roomremote
+source=$base/arrival/$1.png
+dest=/media/cryptofs/apps/usr/palm/applications/$1/$name
+test ! -e "$base/STOP" && test -e "$base/use-launcher" && test ! -e "$base/no-stream-art" || exit 1
+[ -f "$source" ] && [ -f "$dest" ] && [ "$(readlink -f "$dest")" = "$dest" ] || exit 1
+[ "$(readlink -f "$source")" = "$source" ] || exit 1
+if grep -Fq " $dest " /proc/self/mountinfo; then exit 1; fi
+# Only accept the exact grey-cube PNG found in these three packages.
+orig=ba1f7d80487584f3040ab06487804525ffbb0c13cbc618d7e49f0078dd4a2443
+[ "$(sha256sum "$dest" | cut -d' ' -f1)" = "$orig" ] || exit 1
+clear_art(){
+ if [ "$source" -ef "$dest" ] && grep -Fq " $dest " /proc/self/mountinfo; then
+  /bin/umount "$dest" || /bin/umount -l "$dest"
+ fi
+}
+trap clear_art EXIT
+trap 'exit 1' HUP INT TERM
+/bin/mount --bind "$source" "$dest"
+[ "$source" -ef "$dest" ]
+echo ready
+sleep 2
+clear_art
+! grep -Fq " $dest " /proc/self/mountinfo || exit 1

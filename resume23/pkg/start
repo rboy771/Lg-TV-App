@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd /var/lib/roomremote
+umask 077
+ulimit -c 0
+exec 9>resume23/lock
+flock -n 9 || exit 0
+while [ ! -f STOP ] && [ ! -f resume23/STOP ];do
+ [ -f family/access ] && node resume23/service.js 9>&- || :
+ sleep 8
+done

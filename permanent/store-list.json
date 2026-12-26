@@ -1,0 +1,106 @@
+[
+  {
+    "id": "cdp-30",
+    "title": "Plex",
+    "color": "#000000",
+    "category": "Streaming",
+    "age": 4,
+    "listing": 256567
+  },
+  {
+    "id": "com.tubitv.ott.tubi",
+    "title": "Tubi",
+    "color": "#45009d",
+    "category": "Streaming",
+    "age": 0,
+    "listing": 1113013
+  },
+  {
+    "id": "tv.twitch.tv.starshot.lg",
+    "title": "Twitch",
+    "color": "#9146ff",
+    "category": "Streaming",
+    "age": 16,
+    "listing": 1004947
+  },
+  {
+    "id": "org.jellyfin.webos",
+    "title": "Jellyfin",
+    "color": "#000b25",
+    "category": "Players",
+    "age": 0,
+    "listing": 1030579
+  },
+  {
+    "id": "com.haystacktv.app",
+    "title": "Haystack News",
+    "color": "#e43c2f",
+    "category": "Streaming",
+    "age": 12,
+    "listing": 955381
+  },
+  {
+    "id": "now.tv",
+    "title": "NOW",
+    "color": "#004d4f",
+    "category": "Streaming",
+    "age": 0,
+    "listing": 162095
+  },
+  {
+    "id": "com.zee5.app",
+    "title": "ZEE5",
+    "color": "#090912",
+    "category": "Streaming",
+    "age": 16,
+    "listing": 474049
+  },
+  {
+    "id": "megogo.hd",
+    "title": "MEGOGO",
+    "color": "#ffffff",
+    "category": "Streaming",
+    "age": 16,
+    "listing": 95262
+  },
+  {
+    "id": "sweet.tv",
+    "title": "SWEET.TV",
+    "color": "#ffffff",
+    "category": "Streaming",
+    "age": 16,
+    "listing": 464319
+  },
+  {
+    "id": "glwiz",
+    "title": "GLWiZ",
+    "color": "#b12221",
+    "category": "Streaming",
+    "age": 4,
+    "listing": 290608
+  },
+  {
+    "id": "de.2kit.castbrowserlg",
+    "title": "TV Cast",
+    "color": "#00beff",
+    "category": "Players",
+    "age": 0,
+    "listing": 334696
+  },
+  {
+    "id": "com.instantbits.cast.webvideo",
+    "title": "Web Video Caster",
+    "color": "#ff9800",
+    "category": "Players",
+    "age": 0,
+    "listing": 958434
+  },
+  {
+    "id": "com.emby.app",
+    "title": "Emby",
+    "color": "#333333",
+    "category": "Players",
+    "age": 0,
+    "listing": 353653
+  }
+]

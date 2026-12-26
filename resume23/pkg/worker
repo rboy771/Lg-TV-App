@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+ulimit -c 0
+cd /var/lib/roomremote/resume23
+export LC_ALL=C
+exec /bin/nice -n 12 /usr/bin/python -B -E -S reader.py "$1"

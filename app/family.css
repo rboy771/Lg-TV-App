@@ -1,0 +1,38 @@
+#panel{display:none;position:absolute;z-index:100;top:0;left:0;width:1920px;height:1080px;background:linear-gradient(110deg,rgba(4,12,33,.92),rgba(14,30,63,.65));color:#fff}
+#panel.open{display:block}
+#panel header{position:absolute;top:95px;left:122px;font-size:30px;color:#c5d6ee}
+#panel h1{position:absolute;left:118px;top:150px;font-size:70px;letter-spacing:-2px;font-weight:600;margin:0}
+#menu{position:absolute;top:290px;left:122px;width:770px}
+.opt{width:100%;position:relative;line-height:77px;font-size:32px;border-radius:23px;padding:0 32px;margin-bottom:14px;background:rgba(170,199,242,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.14);transition:none;cursor:pointer}
+.opt:after{content:'›';float:right;font-size:42px;opacity:.68}
+.opt.risk{color:#ffb3ae}
+.opt.hi{color:#122543;background:#f4f8ff;transform:scale(1.034);-webkit-transform:scale(1.034);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.opt.hi.risk{background:#ffb5ad;color:#470000}
+#detail{position:absolute;top:290px;left:980px;width:800px;border-radius:44px;box-shadow:inset 0 1px 2px rgba(255,255,255,.28);background:linear-gradient(130deg,rgba(195,219,255,.24),rgba(95,112,157,.14)),rgba(8,16,39,.3);padding:55px;line-height:1.4;font-size:32px;color:#e2ecff}
+#detail strong{display:block;color:white;font-size:44px;margin-bottom:20px;line-height:1.18}
+#detail p{margin:20px 0}
+#detail svg{width:82px;height:82px;display:block;margin-bottom:33px}
+#panel footer{position:absolute;bottom:56px;left:120px;font-size:27px;color:#d5e1f4}
+#detail.qr{text-align:center;top:136px;left:1030px;width:714px;padding:38px 40px}
+.qr img{display:block;width:470px;height:470px;border-radius:20px;margin:0 auto 25px}
+#detail.qr strong{font-size:60px;letter-spacing:4px;margin:7px}
+#count{font-size:34px;color:#b7f1ff;margin:27px 0}
+#menu .lead{font-size:35px;line-height:1.4;margin:0 0 28px;color:#edf5ff}
+#menu input{color:white;background:rgba(0,0,0,.25);border:2px solid #a4b7dd;outline:none;border-radius:18px;width:100%;padding:22px;font:36px Arial;margin-bottom:22px}
+#menu input:focus{border-color:white}
+#menu .warning{color:#ffdc98;font-size:26px;margin:16px 0}
+.config #info,.config #top,.config #title,.config #grid,.config #tray,.config #note{visibility:hidden}
+
+.config #updates,.config #storeButton{visibility:hidden}
+#detail.photoPreview{top:207px;padding:36px;font-size:29px}
+.photoPreview img{display:block;width:728px;height:410px;margin-bottom:28px;border-radius:24px}
+.photoPreview strong{font-size:40px!important}
+#panel.updating .opt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:195px}
+#panel.updating .opt:after{content:''}
+#panel.updating .updateIcon{width:88px;height:50px;border-radius:10px;margin-right:23px;vertical-align:middle;object-fit:cover}
+.appBadge{font-size:25px;line-height:45px;padding:0 21px;border-radius:25px;position:absolute;top:16px;right:23px;color:#b9cbdf}
+.hi .appBadge{color:#334d72}
+.appBadge.available{background:rgba(76,162,255,.2);color:#b4ddff;font-weight:600}
+.hi .appBadge.available{background:#0065dc;color:white}
+.updateTrack{height:15px;background:rgba(180,201,255,.28);border-radius:20px;overflow:hidden;margin:36px 0}
+.updateTrack div{height:100%;border-radius:20px;background:#83ceff;transition:width .26s}

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Homebrew Channel user hook. Never hold up boot waiting for network.
+set -eu
+umask 077
+cd /var/lib/roomremote || exit 0
+[ ! -e STOP ] || exit 0
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+nohup /bin/sh ./supervise </dev/null >/dev/null 2>&1 &
+exit 0

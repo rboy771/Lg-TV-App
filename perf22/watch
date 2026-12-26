@@ -1,0 +1,48 @@
+#!/bin/sh
+umask 077
+exec 9>lock
+flock -n 9 || exit 0
+read -r subnet < network || exit 1
+prefix=${subnet%.0/24}.
+current() {
+ ip -4 addr show wlan0 | awk -v prefix="$prefix" '$1=="inet" && index($2,prefix)==1 {split($2,a,"/");print a[1];exit}'
+}
+tries=0
+while [ ! -e STOP ] && [ ! -e ../STOP ];do
+ TV_ADDRESS=$(current)
+ if [ -z "$TV_ADDRESS" ] && [ -x ./netready ];then
+  # Sleep until an address event, then confirm the address again.
+  ./netready "$subnet" >/dev/null 9>&-
+  TV_ADDRESS=$(current)
+ fi
+ if [ -z "$TV_ADDRESS" ];then sleep 1;continue;fi
+ [ ! -e STOP ] && [ ! -e ../STOP ] || break
+ export TV_ADDRESS
+ read start rest </proc/uptime
+ ./receiver --relay &
+ p=$!
+ echo "$p" >pid
+ missing=0
+ while kill -0 "$p" 2>/dev/null;do
+  sleep 2
+  if [ -e STOP ] || [ -e ../STOP ];then kill "$p";break;fi
+  new=$(current)
+  if [ "$new" = "$TV_ADDRESS" ];then
+   # Keep the same session when Quick Start restores the original lease.
+   if [ "$missing" -gt 0 ] && [ -x ../wake-discovery ];then
+    ../wake-discovery 9>&- >/dev/null 2>&1 &
+   fi
+   missing=0;continue
+  fi
+  missing=$((missing+1))
+  if [ -n "$new" ];then
+   usleep 150000 || sleep 1
+   if [ "$(current)" = "$new" ];then kill "$p";break;fi
+  fi
+  if [ "$missing" -ge 10 ];then kill "$p";break;fi
+ done
+ wait "$p"
+ read end rest </proc/uptime
+ if [ "$((${end%%.*}-${start%%.*}))" -ge 10 ]; then tries=0;continue;fi
+ if [ "$tries" -lt 12 ];then tries=$((tries+1));usleep 250000 || sleep 1;else sleep 3;fi
+done

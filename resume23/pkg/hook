@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd /var/lib/roomremote
+umask 077
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+nohup /bin/sh resume23/start </dev/null >/dev/null 2>&1 &
