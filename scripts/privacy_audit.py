@@ -54,7 +54,7 @@ ALLOWLIST_PATTERNS = [
 ]
 
 ALLOWED_GIT_AUTHORS = {
-    "Alpine Project <alpine@users.noreply.github.com>",
+    "rboy771 <172935822+rboy771@users.noreply.github.com>",
 }
 
 

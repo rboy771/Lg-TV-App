@@ -86,13 +86,31 @@ func serial(dir string) (string, error) {
 	}
 	return string(data), nil
 }
+func formatPin(pin string) string {
+	if len(pin) != 8 {
+		return pin
+	}
+	return pin[:3] + "-" + pin[3:5] + "-" + pin[5:]
+}
+
 func run() error {
 	check := flag.Bool("check", false, "check the private socket, network and discovery only")
 	serve := flag.Bool("serve", false, "start the previously paired TV accessory")
+	pair := flag.Bool("pair", false, "open a first-time HomeKit pairing window and exit once paired")
 	ip := flag.String("ip", "", "TV IPv4 address")
 	flag.Parse()
-	if flag.NArg() != 0 || *serve == *check {
-		return errors.New("choose check or serve")
+	modes := 0
+	if *check {
+		modes++
+	}
+	if *serve {
+		modes++
+	}
+	if *pair {
+		modes++
+	}
+	if flag.NArg() != 0 || modes != 1 {
+		return errors.New("choose exactly one of -check, -serve, or -pair")
 	}
 	const dir = "state"
 	const name = "Living Room LG"
@@ -106,7 +124,7 @@ func run() error {
 	g.client.Transport.(*http.Transport).DialContext = func(ctx context.Context, network, address string) (net.Conn, error) {
 		return (&net.Dialer{}).DialContext(ctx, "unix", sock)
 	}
-	addr, iface, st, e := awaitReady(*ip, sock, *serve, g.read)
+	addr, iface, st, e := awaitReady(*ip, sock, *serve || *pair, g.read)
 	if e != nil {
 		return fmt.Errorf("Glasshouse stats: %w", e)
 	}
@@ -131,6 +149,14 @@ func run() error {
 		}
 		fmt.Printf("Glasshouse OK, TV %s, interface %s, port and mDNS ready. No commands sent.\n", addr, iface)
 		return nil
+	}
+	if *pair {
+		if err := os.MkdirAll(dir, 0700); err != nil {
+			return err
+		}
+		if err := os.Chmod(dir, 0700); err != nil {
+			return err
+		}
 	}
 	info, err := os.Lstat(dir)
 	if err != nil || !info.IsDir() || info.Mode().Perm()&0077 != 0 {
@@ -168,8 +194,42 @@ func run() error {
 	if _, err = os.Lstat("STOP"); !os.IsNotExist(err) {
 		return errors.New("session stopped")
 	}
+	if *pair {
+		if s.IsPaired() {
+			fmt.Println("Already paired in state/. Remove state/ first if you want to re-pair.")
+			return nil
+		}
+		fmt.Printf("Pairing mode active for %q on %s (%s)\n", name, addr, iface)
+		fmt.Printf("HomeKit Setup Code: %s\n", formatPin(s.Pin))
+		fmt.Println("Open Apple Home -> Add Accessory -> More Options -> select the TV and enter this code.")
+		go func() {
+			tick := time.NewTicker(1 * time.Second)
+			defer tick.Stop()
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case <-tick.C:
+					if stopped() {
+						cancel()
+						return
+					}
+					if s.IsPaired() {
+						fmt.Println("Pairing saved to state/. Start normal service with -serve.")
+						cancel()
+						return
+					}
+				}
+			}
+		}()
+		err = s.ListenAndServe(ctx)
+		if errors.Is(err, http.ErrServerClosed) {
+			return nil
+		}
+		return err
+	}
 	if !s.IsPaired() {
-		return errors.New("no existing pairing, refusing to open setup")
+		return errors.New("no existing pairing, refusing to open setup (run with -pair first)")
 	}
 	go func() {
 		tick := time.NewTicker(3 * time.Second)

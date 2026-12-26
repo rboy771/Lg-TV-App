@@ -1,0 +1,70 @@
+name: Build & Publish Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run privacy and personal-data audit
+        run: python3 scripts/privacy_audit.py
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: savedbridge/go.mod
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run unit tests
+        run: |
+          npm install --no-save acorn
+          node startup-test.js
+          node test-speed.js
+          node test-wallpaper.js
+          (cd netready && go test ./...)
+          (cd savedbridge && go test ./...)
+          (cd family && go test ./...)
+
+      - name: Build Alpine.ipk
+        run: sh build.sh
+
+      - name: Cross-compile ARMv7 webOS binaries
+        run: |
+          mkdir -p dist
+          cp Alpine.ipk dist/Alpine.ipk
+          (cd savedbridge && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../dist/roomremote .)
+          (cd family && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../dist/familyd .)
+          (cd netready && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../dist/netready .)
+          (cd perf22/unified && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../../dist/receiver .)
+          (cd perf22 && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -buildvcs=false -o ../dist/wake-discovery wake.go)
+          tar -czf dist/permanent.tar.gz -C permanent .
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpine-webos-armv7
+          path: dist/*
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

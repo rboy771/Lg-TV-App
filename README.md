@@ -45,6 +45,11 @@ It replaces the cluttered stock LG home screen with a fast 1080p launcher, local
 
 ## Installation Guide
 
+### Option A: Prebuilt Release (Fastest)
+If a GitHub Release is published (or triggered via the `Build & Publish Release` GitHub Action), download `Alpine.ipk`, `permanent.tar.gz`, and the precompiled ARMv7 binaries (`roomremote`, `familyd`, `netready`) directly from **Releases** and skip straight to **Step 4**.
+
+### Option B: Build from Source
+
 ### 1. Clone and customize (optional)
 ```sh
 git clone https://github.com/rboy771/Lg-TV-App.git
@@ -54,7 +59,7 @@ cd Lg-TV-App
 Before building, you may want to customize:
 - **Default home screen apps**: Edit the default app IDs in `app/alpine.js` to match the streaming apps installed in your region.
 - **Room / TV display name**: Search for `Living Room` in `app/` and `family/family.go` if you want a different default name.
-- **Custom icons & wallpapers**: Place your own wallpaper and app icon PNGs in `app/` if you want custom artwork bundled into the `.ipk` (proprietary app icons and personal wallpapers are intentionally excluded from this repository).
+- **Custom icons & wallpapers**: Clean default wallpapers (`alpine.png`, `coast.png`) and launcher icons (`icon80.png`, `icon130.png`) are included out of the box. You can replace them or upload custom wallpapers over LAN from the Alpine Settings panel.
 
 ### 2. Build the launcher package (`Alpine.ipk`)
 ```sh
@@ -110,7 +115,19 @@ luna-send -n 1 luna://com.webos.appInstallService/dev/install '{"id":"com.roomre
    ```
 
 ### 6. Pair with Apple Home / iPhone Remote
-Open the **Apple Home** app on your iPhone, tap **Add Accessory**, and pair the TV accessory advertised by `roomremote` / `familyd`. Once paired, the TV appears in iOS Control Centre Remote.
+You can pair an iPhone in either of two ways:
+
+1. **Direct first-time pairing with `roomremote` (primary TV accessory):**
+   On the TV over SSH (with `remote.js` running):
+   ```sh
+   cd /var/lib/roomremote
+   ./roomremote -pair
+   ```
+   It prints a fresh 8-digit HomeKit setup code (`XXX-XX-XXX`). Open **Apple Home** on your iPhone -> **Add Accessory** -> **More Options** -> select **Living Room LG** and enter the code. Once paired, `roomremote -pair` saves the pairing to `state/` and exits so the normal `-serve` supervisor takes over.
+2. **In-app multi-device pairing with `familyd`:**
+   Open **Settings** inside the Alpine launcher on the TV to pair additional iPhones via QR/PIN (`app/family.js`).
+
+Once paired, the TV appears natively in **iOS Control Centre Remote**.
 
 > **Cold-boot remote tip:** If you enable the optional companion receiver (`perf22`), it advertises over `_companion-link._tcp` independently of the HomeKit TV accessory (`_hap._tcp`). On some TVs, creating `combined/STOP` keeps Control Centre Remote reliably pinned to the primary HomeKit TV.
 
